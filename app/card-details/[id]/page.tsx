@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
-import { getGiftCardById } from "@/lib/gift-cards";
 import { buttonVariants } from "@/components/ui/button";
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getGiftCardById } from "@/lib/gift-cards";
 
 type CardDetailsProps = {
   params: Promise<{ id: string }>;

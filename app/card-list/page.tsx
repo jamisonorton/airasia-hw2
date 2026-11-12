@@ -1,13 +1,32 @@
+import { headers } from "next/headers";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { redirect } from "next/navigation";
+
 import GiftCard from "@/components/GiftCard";
+import { buttonVariants } from "@/components/ui/button";
+import { auth } from "@/lib/auth";
 import { giftCards } from "@/lib/gift-cards";
 
-export default function CardList() {
+export default async function CardList() {
+  // Get the currently authenticated user
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  // Redirect unauthenticated users to login
+  if (!session) {
+    redirect("/");
+  }
+
   return (
     <main className="flex flex-1 flex-col gap-8 bg-zinc-50 p-4 font-sans dark:bg-black">
       <div className="flex items-center justify-between">
-        <h1 className="text-4xl font-bold">Gift Cards</h1>
+        <div>
+          <h1 className="text-4xl font-bold">Gift Cards</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Welcome, {session.user.name}!
+          </p>
+        </div>
 
         <Link
           href="/card-add"

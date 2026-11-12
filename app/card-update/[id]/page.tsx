@@ -1,18 +1,17 @@
-import { notFound } from "next/navigation";
-import { getGiftCardById } from "@/lib/gift-cards";
 import Link from "next/link";
-
+import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
   CardDescription,
   CardFooter,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { getGiftCardById } from "@/lib/gift-cards";
 
 type CardUpdateProps = {
   params: Promise<{ id: string }>;
