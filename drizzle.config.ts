@@ -1,7 +1,6 @@
 import { loadEnvConfig } from "@next/env";
 import { defineConfig } from "drizzle-kit";
 
-// Load Next.js environment variables, including .env.local
 loadEnvConfig(process.cwd());
 
 const databaseUrl = process.env.DATABASE_URL;
@@ -12,7 +11,7 @@ if (!databaseUrl) {
 
 export default defineConfig({
   out: "./drizzle",
-  schema: "./lib/db/schema.ts",
+  schema: "./lib/db/auth-schema.ts",
   dialect: "postgresql",
   dbCredentials: {
     url: databaseUrl,
