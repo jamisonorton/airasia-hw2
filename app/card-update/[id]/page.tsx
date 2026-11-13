@@ -19,7 +19,7 @@ type CardUpdateProps = {
 
 export default async function CardUpdate({ params }: CardUpdateProps) {
   const { id } = await params;
-  const card = getGiftCardById(id);
+  const card = await getGiftCardById(id);
 
   if (!card) {
     notFound();
