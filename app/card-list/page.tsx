@@ -5,13 +5,15 @@ import { redirect } from "next/navigation";
 import GiftCard from "@/components/GiftCard";
 import { buttonVariants } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
-import { giftCards } from "@/lib/gift-cards";
+import { getGiftCards } from "@/lib/gift-cards";
 
 export default async function CardList() {
   // Get the currently authenticated user
   const session = await auth.api.getSession({
     headers: await headers(),
   });
+
+  const giftCards = await getGiftCards();
 
   // Redirect unauthenticated users to login
   if (!session) {

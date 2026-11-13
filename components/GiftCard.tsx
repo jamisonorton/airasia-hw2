@@ -18,12 +18,13 @@ export default function GiftCard({
       <Card className="h-full w-full rounded-2xl border-2 border-gray-300 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-rose-500 hover:shadow-lg">
         <CardContent className="flex flex-col gap-6 p-0">
           {/* Gift Card Image */}
-          <div className="flex aspect-[1.55] items-center justify-center rounded-lg border-2 border-gray-300 bg-gray-100">
+          <div className="relative aspect-[1.55] w-full overflow-hidden rounded-lg border-2 border-gray-300 bg-gray-100">
             <Image
               src={image}
               alt={`${title} image`}
-              width={120}
-              height={120}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              className="object-cover"
             />
           </div>
 

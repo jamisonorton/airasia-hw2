@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+import DeleteGiftCardButton from "@/components/DeleteGiftCardButton";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getGiftCardById } from "@/lib/gift-cards";
@@ -11,7 +13,7 @@ type CardDetailsProps = {
 
 export default async function CardDetails({ params }: CardDetailsProps) {
   const { id } = await params;
-  const card = getGiftCardById(id);
+  const card = await getGiftCardById(id);
 
   if (!card) {
     notFound();
@@ -22,16 +24,18 @@ export default async function CardDetails({ params }: CardDetailsProps) {
       {/* Page Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-4xl font-bold">Gift Card Details</h1>
-
-        <Link
-          href={`/card-update/${card.id}`}
-          className={buttonVariants({
-            variant: "default",
-            className: "w-48",
-          })}
-        >
-          Update Gift Card
-        </Link>
+        <div className="flex items-center justify-between space-x-3">
+          <Link
+            href={`/card-update/${card.id}`}
+            className={buttonVariants({
+              variant: "default",
+              className: "w-48",
+            })}
+          >
+            Update Gift Card
+          </Link>
+          <DeleteGiftCardButton cardId={card.id} cardName={card.title} />
+        </div>
       </div>
 
       {/* Back Link */}
@@ -48,12 +52,12 @@ export default async function CardDetails({ params }: CardDetailsProps) {
         <CardContent>
           <div className="grid gap-8 md:grid-cols-2">
             {/* Gift Card Image */}
-            <div className="flex aspect-square items-center justify-center rounded-lg border bg-gray-100 p-6">
+            <div className="relative aspect-[1.55] w-full overflow-hidden rounded-lg border bg-gray-100">
               <Image
-                src={card.image ?? "/window.svg"}
+                src={card.image}
                 alt={card.title}
-                width={250}
-                height={250}
+                fill
+                sizes="(max-width: 768px) 100vw, 400px"
                 className="object-contain"
               />
             </div>
