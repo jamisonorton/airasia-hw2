@@ -8,10 +8,10 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
-    "db:seed": "tsx lib/db/seed.ts",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "db:seed-auth": "tsx lib/db/seed-auth.ts"
+    "db:seed": "tsx lib/db/seed-auth.ts",
+    "test:validation": "tsx tests/validation-tests.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -11,8 +11,15 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { addGiftCardAction } from "../actions/gift-cards";
 
-export default function CardAdd() {
+type CardAddProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+export default async function CardAdd({ searchParams }: CardAddProps) {
+  const { error } = await searchParams;
+
   return (
     <main className="flex flex-1 flex-col gap-6 bg-zinc-50 p-6 dark:bg-black">
       <h1 className="text-4xl font-bold">Add Gift Card</h1>
@@ -25,16 +32,23 @@ export default function CardAdd() {
           </CardDescription>
         </CardHeader>
 
-        <CardContent>
-          <form id="add-card-form" action="/card-list" method="GET">
+        <form action={addGiftCardAction}>
+          <CardContent>
+            {error === "invalid" && (
+              <p role="alert" className="mb-4 text-sm text-destructive">
+                Please enter a card name, choose a valid card type, and provide
+                a positive card value and whole-number points amount.
+              </p>
+            )}
             <div className="flex flex-col gap-6">
               {/* Card Name */}
               <div className="grid gap-2">
-                <Label htmlFor="title">Card Name</Label>
+                <Label htmlFor="cardName">Card Name</Label>
                 <Input
-                  id="title"
-                  name="title"
+                  id="cardName"
+                  name="cardName"
                   type="text"
+                  maxLength={100}
                   placeholder="e.g. AirAsia e-Gift Card"
                   required
                 />
@@ -42,24 +56,27 @@ export default function CardAdd() {
 
               {/* Card Type */}
               <div className="grid gap-2">
-                <Label htmlFor="type">Card Type</Label>
-                <Input
-                  id="type"
-                  name="type"
-                  type="text"
-                  placeholder="e.g. Electronic or Physical"
+                <Label htmlFor="cardType">Card Type</Label>
+                <select
+                  id="cardType"
+                  name="cardType"
                   required
-                />
+                  className="rounded-md border bg-background px-3 py-2"
+                >
+                  <option value="">Select a card type</option>
+                  <option value="Electronic">Electronic</option>
+                  <option value="Physical">Physical</option>
+                </select>
               </div>
 
               {/* Card Value */}
               <div className="grid gap-2">
-                <Label htmlFor="value">Card Value ($)</Label>
+                <Label htmlFor="cardValue">Card Value ($)</Label>
                 <Input
-                  id="value"
-                  name="value"
+                  id="cardValue"
+                  name="cardValue"
                   type="number"
-                  min="0"
+                  min="0.01"
                   step="0.01"
                   placeholder="e.g. 25"
                   required
@@ -73,30 +90,28 @@ export default function CardAdd() {
                   id="points"
                   name="points"
                   type="number"
-                  min="0"
+                  min="1"
                   step="1"
                   placeholder="e.g. 2500"
                   required
                 />
               </div>
             </div>
-          </form>
-        </CardContent>
+          </CardContent>
 
-        <CardFooter className="flex justify-between gap-4">
-          <Link
-            href="/card-list"
-            className={buttonVariants({
-              variant: "outline",
-            })}
-          >
-            Cancel
-          </Link>
+          <CardFooter className="flex justify-between gap-4">
+            <Link
+              href="/card-list"
+              className={buttonVariants({
+                variant: "outline",
+              })}
+            >
+              Cancel
+            </Link>
 
-          <Button type="submit" form="add-card-form">
-            Add Gift Card
-          </Button>
-        </CardFooter>
+            <Button type="submit">Add Gift Card</Button>
+          </CardFooter>
+        </form>
       </Card>
     </main>
   );

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/button";
+
+import { updateGiftCardAction } from "@/app/actions/gift-cards";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -19,6 +21,12 @@ type CardUpdateProps = {
 
 export default async function CardUpdate({ params }: CardUpdateProps) {
   const { id } = await params;
+  const cardId = Number(id);
+
+  if (!Number.isSafeInteger(cardId) || cardId <= 0) {
+    notFound();
+  }
+
   const card = await getGiftCardById(id);
 
   if (!card) {
@@ -37,73 +45,76 @@ export default async function CardUpdate({ params }: CardUpdateProps) {
           </CardDescription>
         </CardHeader>
 
-        <CardContent>
-          <form id="update-card-form" action="/card-list" method="GET">
+        <form action={updateGiftCardAction}>
+          <CardContent>
+            <input type="hidden" name="cardId" value={card.id} />
+
             <div className="flex flex-col gap-6">
-              {/* Card Name */}
               <div className="grid gap-2">
-                <Label htmlFor="title">Card Name</Label>
+                <Label htmlFor="cardName">Card Name</Label>
                 <Input
-                  id="title"
-                  name="title"
+                  id="cardName"
+                  name="cardName"
                   type="text"
+                  maxLength={100}
                   defaultValue={card.title}
                   required
                 />
               </div>
 
-              {/* Card Type */}
               <div className="grid gap-2">
-                <Label htmlFor="type">Card Type</Label>
-                <Input
-                  id="type"
-                  name="type"
-                  type="text"
+                <Label htmlFor="cardType">Card Type</Label>
+                <select
+                  id="cardType"
+                  name="cardType"
                   defaultValue={card.type}
                   required
-                />
+                  className="rounded-md border bg-background px-3 py-2"
+                >
+                  <option value="Electronic">Electronic</option>
+                  <option value="Physical">Physical</option>
+                </select>
               </div>
 
-              {/* Card Value */}
               <div className="grid gap-2">
-                <Label htmlFor="value">Card Value ($)</Label>
+                <Label htmlFor="cardValue">Card Value ($)</Label>
                 <Input
-                  id="value"
-                  name="value"
+                  id="cardValue"
+                  name="cardValue"
                   type="number"
-                  min="0"
+                  min="0.01"
                   step="0.01"
                   defaultValue={card.value}
                   required
                 />
               </div>
 
-              {/* Points Required */}
               <div className="grid gap-2">
                 <Label htmlFor="points">Points Required</Label>
                 <Input
                   id="points"
                   name="points"
                   type="number"
-                  min="0"
+                  min="1"
                   step="1"
                   defaultValue={card.points}
                   required
                 />
               </div>
             </div>
-          </form>
-        </CardContent>
+          </CardContent>
 
-        <CardFooter className="flex justify-between gap-4">
-          <Button variant="outline">
-            <Link href={`/card-details/${card.id}`}>Cancel</Link>
-          </Button>
+          <CardFooter className="flex justify-between gap-4">
+            <Link
+              href={`/card-details/${card.id}`}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Cancel
+            </Link>
 
-          <Button type="submit" form="update-card-form">
-            Save Changes
-          </Button>
-        </CardFooter>
+            <Button type="submit">Save Changes</Button>
+          </CardFooter>
+        </form>
       </Card>
     </main>
   );

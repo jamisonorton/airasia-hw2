@@ -22,5 +22,3 @@ declare global {
   //   items?: NavLinkDropdownProps[];
   // };
 }
-
-export {};
