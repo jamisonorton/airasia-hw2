@@ -15,9 +15,28 @@ async function seedAuth() {
 
   const users = [
     {
+      name: "Brian Smith",
+      email: "bsmith@example.com",
+      username: "bsmith",
+      password: "TestPassword123!",
+      role: "admin",
+      accountType: "Admin",
+      points: 0,
+    },
+    {
+      name: "Patricia Jones",
+      email: "pjones@example.com",
+      username: "pjones",
+      password: "TestPassword123!",
+      role: "customer",
+      accountType: "Standard",
+      points: 12000,
+    },
+    {
       name: "John Doe",
       email: "john@example.com",
       password: "TestPassword123!",
+      role: "user",
       accountType: "Standard",
       points: 12000,
     },
@@ -25,6 +44,7 @@ async function seedAuth() {
       name: "Jane Smith",
       email: "jane@example.com",
       password: "TestPassword123!",
+      role: "user",
       accountType: "Premium",
       points: 25000,
     },
@@ -32,6 +52,7 @@ async function seedAuth() {
       name: "Alice Johnson",
       email: "alice@example.com",
       password: "TestPassword123!",
+      role: "user",
       accountType: "Family",
       points: 8000,
     },
@@ -39,6 +60,7 @@ async function seedAuth() {
       name: "Michael Chen",
       email: "michael@example.com",
       password: "TestPassword123!",
+      role: "user",
       accountType: "Business",
       points: 50000,
     },
@@ -46,6 +68,7 @@ async function seedAuth() {
       name: "Priya Nair",
       email: "priya@example.com",
       password: "TestPassword123!",
+      role: "user",
       accountType: "Standard",
       points: 18000,
     },
@@ -187,6 +210,7 @@ async function seedAuth() {
           name: seed.name,
           email: seed.email,
           password: seed.password,
+          ...("username" in seed ? { username: seed.username } : {}),
         },
       });
 
@@ -200,6 +224,16 @@ async function seedAuth() {
     if (!authUser) {
       throw new Error(`Could not find or create ${seed.email}`);
     }
+
+    await db
+      .update(user)
+      .set({
+        role: seed.role,
+        ...("username" in seed
+          ? { username: seed.username, displayUsername: seed.username }
+          : {}),
+      })
+      .where(eq(user.id, authUser.id));
 
     const [existingRewardsAccount] = await db
       .select({ accountId: rewards_account.accountId })

@@ -19,7 +19,7 @@ import { authClient } from "@/lib/auth-client";
 export default function LoginForm() {
   const router = useRouter();
 
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -30,13 +30,12 @@ export default function LoginForm() {
     setIsLoading(true);
 
     try {
-      const { error } = await authClient.signIn.email({
-        email,
-        password,
-      });
+      const { error } = identifier.includes("@")
+        ? await authClient.signIn.email({ email: identifier, password })
+        : await authClient.signIn.username({ username: identifier, password });
 
       if (error) {
-        setError(error.message ?? "Invalid email or password.");
+        setError("Invalid username or password.");
         return;
       }
 
@@ -54,7 +53,7 @@ export default function LoginForm() {
       <CardHeader>
         <CardTitle>Login to your account</CardTitle>
         <CardDescription>
-          Enter your email and password to login.
+          Enter your username or email and password to login.
         </CardDescription>
       </CardHeader>
 
@@ -62,15 +61,15 @@ export default function LoginForm() {
         <form id="login-form" onSubmit={handleLogin}>
           <div className="flex flex-col gap-6">
             <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="identifier">Username or email</Label>
               <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="m@example.com"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                id="identifier"
+                name="identifier"
+                type="text"
+                placeholder="bsmith or m@example.com"
+                autoComplete="username"
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
                 required
               />
             </div>

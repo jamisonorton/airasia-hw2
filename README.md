@@ -34,7 +34,7 @@ Requirements: Node.js and npm, plus a Neon PostgreSQL database.
    npm run db:push
    ```
 
-4. Seed the five demo users and rewards accounts, plus 20 Gift Cards:
+4. Seed the grading accounts, five demo users and rewards accounts, plus 20 Gift Cards:
 
    ```bash
    npm run db:seed
@@ -58,7 +58,16 @@ npm run test:validation
 
 ## Grading login accounts
 
-The seed script creates these accounts. They all use the same password:
+The required grading accounts are created with Better Auth's password hashing:
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Admin | `bsmith` | `mysecret` |
+| Customer | `pjones` | `acrobat` |
+
+Sign in with either username or email. The original demo accounts below remain available by email.
+
+The seed script also creates these demo accounts. They all use the same password:
 
 | Name | Email | Password |
 | --- | --- | --- |
