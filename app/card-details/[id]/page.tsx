@@ -50,6 +50,12 @@ export default async function CardDetails({
                 Update Gift Card
               </Link>
               <DeleteGiftCardButton cardId={card.id} cardName={card.title} />
+              <Link
+                href="/admin"
+                className={buttonVariants({ variant: "outline" })}
+              >
+                Admin Dashboard
+              </Link>
             </>
           )}
         </div>

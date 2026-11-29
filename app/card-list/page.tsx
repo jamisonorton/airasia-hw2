@@ -31,15 +31,24 @@ export default async function CardList() {
         </div>
 
         {session.user.role === "admin" && (
-          <Link
-            href="/card-add"
-            className={buttonVariants({
-              variant: "default",
-              className: "w-48",
-            })}
-          >
-            Add Gift Card
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/card-add"
+              className={buttonVariants({
+                variant: "default",
+                className: "w-48",
+              })}
+            >
+              Add Gift Card
+            </Link>
+
+            <Link
+              href="/admin"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Admin Dashboard
+            </Link>
+          </div>
         )}
       </div>
 

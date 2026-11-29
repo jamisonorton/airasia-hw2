@@ -35,16 +35,17 @@ export default async function AdminPage() {
     <main className="flex flex-1 flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <h1 className="text-4xl font-bold">Admin Dashboard</h1>
-
-        <Link href="/customer-add" className={buttonVariants()}>
-          Add Customer
-        </Link>
-        <Link
-          href="/card-list"
-          className={buttonVariants({ variant: "outline" })}
-        >
-          Gift Card List
-        </Link>
+        <div>
+          <Link href="/customer-add" className={buttonVariants()}>
+            Add Customer
+          </Link>
+          <Link
+            href="/card-list"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Gift Card List
+          </Link>
+        </div>
       </div>
 
       <Table>

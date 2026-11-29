@@ -37,7 +37,13 @@ export default async function CardUpdate({ params }: CardUpdateProps) {
 
   return (
     <main className="flex flex-1 flex-col gap-6 bg-zinc-50 p-6 dark:bg-black">
-      <h1 className="text-4xl font-bold">Update Gift Card</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-4xl font-bold">Update Gift Card</h1>
+
+        <Link href="/admin" className={buttonVariants({ variant: "outline" })}>
+          Admin Dashboard
+        </Link>
+      </div>
 
       <Card className="w-full max-w-xl">
         <CardHeader>
