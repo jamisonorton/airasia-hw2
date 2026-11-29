@@ -64,6 +64,9 @@ The required grading accounts are created with Better Auth's password hashing: I
 | --- | --- | --- |
 | Admin | `bsmith` | `TestPassword123!` |
 | Customer | `pjones` | `TestPassword123!` |
+| Customer | `test` | `testing123` |
+
+test account shows redeemed gift cards and receipts already, but feel free to do more buying with the other accounts.
 
 Sign in with either username or email. The original demo accounts below remain available by email.
 
