@@ -1,6 +1,6 @@
 # Test Report
 
-This report documents the HW3 Gift Card workflows implemented in Next.js with Neon PostgreSQL and Drizzle. The PHP/SQLite assignment was adapted to this stack. A status of **Pending** means the test has not been run and is not reported as a pass or fail.
+This report documents the HW3 and HW4 workflows implemented in Next.js with Neon PostgreSQL, Drizzle, and Better Auth. The PHP/SQLite assignment was adapted to this stack. HW4 test outcomes below are reported by the user and were not independently rerun while updating this report. A status of **Pending** means the test has not been run and is not reported as a pass or fail.
 
 ## T01 — Validation test harness
 
@@ -57,6 +57,62 @@ This report documents the HW3 Gift Card workflows implemented in Next.js with Ne
 - **Expected result:** Invalid or nonexistent IDs are handled safely, no other record is changed, and the user is shown a not-found page or redirected safely.
 - **Actual result:** User verified that putting invalid identifiers in the form does not allow for form submittion.
 - **Status:** PASS (validator)
+
+## T09 — Admin login
+
+- **Test steps and input:** Open `/` and sign in with username `bsmith` and password `TestPassword123!`.
+- **Expected result:** Better Auth authenticates the Admin and the app redirects to `/admin`.
+- **Actual result:** User reported that the Admin login succeeded and opened the Admin area.
+- **Status:** PASS (user-reported)
+
+## T10 — Customer login
+
+- **Test steps and input:** Open `/` and sign in with username `pjones` and password `TestPassword123!`.
+- **Expected result:** Better Auth authenticates the Customer and the app redirects to `/card-list`.
+- **Actual result:** User reported that the Customer login succeeded and opened the Gift Card list.
+- **Status:** PASS (user-reported)
+
+## T11 — Invalid login
+
+- **Test steps and input:** On `/`, submit an unknown username with any password, then submit a valid username with an incorrect password.
+- **Expected result:** Both attempts fail with a general login error and do not create an authenticated session.
+- **Actual result:** User reported that invalid credentials were rejected safely.
+- **Status:** PASS (user-reported)
+
+## T12 — Unauthenticated page access
+
+- **Test steps and input:** Sign out, then directly open `/card-list` and `/customer-profile`.
+- **Expected result:** Each protected route redirects to `/`, where the login form is displayed; protected content is not shown.
+- **Actual result:** User reported that unauthenticated access was redirected to the login page.
+- **Status:** PASS (user-reported)
+
+## T13 — Customer attempts Admin page access
+
+- **Test steps and input:** Sign in as `pjones`, then manually open `/admin` and `/customer-add`.
+- **Expected result:** The Customer is denied access and redirected to `/card-list`; no Admin page or action is available.
+- **Actual result:** User reported that the Customer was denied access to Admin-only pages.
+- **Status:** PASS (user-reported)
+
+## T14 — Add Customer
+
+- **Test steps and input:** Sign in as `bsmith`; submit a new customer's name, unique username and email, temporary password, account type, and starting points at `/customer-add`.
+- **Expected result:** A Customer user and rewards account are created. The password is stored as a Better Auth hash, not as submitted plain text, and the starting points are saved.
+- **Actual result:** User reported that the customer was created and the password was hashed.
+- **Status:** PASS (user-reported)
+
+## T15 — Successful redemption
+
+- **Test steps and input:** Sign in as a Customer with enough points, choose a Gift Card, and confirm redemption from its details page.
+- **Expected result:** The app creates a `redemption` row, deducts exactly the card's required points from that Customer's `rewards_account`, and displays a receipt with the Gift Card and updated balance.
+- **Actual result:** User reported that redemption succeeded, the points decreased by the required amount, and the receipt displayed.
+- **Status:** PASS (user-reported)
+
+## T16 — Insufficient point redemption
+
+- **Test steps and input:** Sign in as a Customer whose balance is lower than the selected Gift Card's required points and submit the redemption.
+- **Expected result:** The app displays an insufficient-points message. No `redemption` row is created and the account balance remains unchanged.
+- **Actual result:** User reported that the redemption was rejected and neither a redemption record nor a points deduction occurred.
+- **Status:** PASS (user-reported)
 
 ## Defects found and corrected
 

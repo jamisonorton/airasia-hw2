@@ -39,7 +39,7 @@ export default function LoginForm() {
         return;
       }
 
-      router.replace("/card-list");
+      router.replace("/");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");

@@ -58,35 +58,43 @@ npm run test:validation
 
 ## Grading login accounts
 
-The required grading accounts are created with Better Auth's password hashing:
+The required grading accounts are created with Better Auth's password hashing: I needed to change the passwords to be longer due to the requirements from BetterAuth. So this is the information I used.
 
 | Role | Username | Password |
 | --- | --- | --- |
-| Admin | `bsmith` | `mysecret` |
-| Customer | `pjones` | `acrobat` |
+| Admin | `bsmith` | `TestPassword123!` |
+| Customer | `pjones` | `TestPassword123!` |
 
 Sign in with either username or email. The original demo accounts below remain available by email.
 
-The seed script also creates these demo accounts. They all use the same password:
+On a fresh database, the seed script creates these accounts with the same password. It assigns the required grading accounts the `admin` and `user` roles; `user` is the application's Customer role. The five demo accounts do not have usernames set by the seed script.
 
-| Name | Email | Password |
-| --- | --- | --- |
-| John Doe | `john@example.com` | `TestPassword123!` |
-| Jane Smith | `jane@example.com` | `TestPassword123!` |
-| Alice Johnson | `alice@example.com` | `TestPassword123!` |
-| Michael Chen | `michael@example.com` | `TestPassword123!` |
-| Priya Nair | `priya@example.com` | `TestPassword123!` |
+| Name | Email | Username | Role | Password |
+| --- | --- | --- | --- | --- |
+| Brian Smith | `bsmith@example.com` | `bsmith` | Admin | `TestPassword123!` |
+| Patricia Jones | `pjones@example.com` | `pjones` | Customer (`user`) | `TestPassword123!` |
+| John Doe | `john@example.com` | — | Customer (`user`) | `TestPassword123!` |
+| Jane Smith | `jane@example.com` | — | Customer (`user`) | `TestPassword123!` |
+| Alice Johnson | `alice@example.com` | — | Customer (`user`) | `TestPassword123!` |
+| Michael Chen | `michael@example.com` | — | Customer (`user`) | `TestPassword123!` |
+| Priya Nair | `priya@example.com` | — | Customer (`user`) | `TestPassword123!` |
+
 
 These are public demo credentials for grading only. Do not use them for real accounts or personal data.
 
 ## Use Case Traceability
 
-| Use case | Next.js route/action | Database table | Test evidence |
+| Requirements document use case | Next.js route/action | Database table(s) | Test evidence |
 | --- | --- | --- | --- |
 | View a List of Gift Cards | `/card-list`; `components/GiftCard.tsx` | `gift_card` | Sign in, confirm each seeded card shows an image, name, and points, then open a card from the list. |
 | View Details of One Gift Card | `/card-details/[id]` | `gift_card` | Open a card and verify its image, name, type, value, and points, then return to the list. |
-| Add a Gift Card | `/card-add`; `addGiftCardAction` | `gift_card` | Submit valid card details and confirm the new card appears on `/card-list`. |
-| Update a Gift Card | `/card-update/[id]`; `updateGiftCardAction` | `gift_card` | Change a card field, save, and confirm the updated value appears on its details page. |
-| Delete a Gift Card | `/card-details/[id]`; `DeleteGiftCardButton`; `deleteGiftCardAction` | `gift_card` | Confirm deletion for a selected card and verify that it no longer appears on `/card-list`. |
+| Add a Gift Card | `/card-add`; `addGiftCardAction` in `app/actions/gift-cards.ts` | `gift_card` | Submit valid card details and confirm the new card appears on `/card-list`. |
+| Update a Gift Card | `/card-update/[id]`; `updateGiftCardAction` in `app/actions/gift-cards.ts` | `gift_card` | Change a card field, save, and confirm the updated value appears on its details page. |
+| Delete a Gift Card | `/card-details/[id]`; `components/DeleteGiftCardButton.tsx`; `deleteGiftCardAction` in `app/actions/gift-cards.ts` | `gift_card` | Confirm deletion for a selected card and verify that it no longer appears on `/card-list`. |
+| Log in to the system | `/`; `components/LoginForm.tsx`; Better Auth handler at `/api/auth/[...all]` | `user`, `account`, `session` | Sign in successfully with the required Admin and Customer accounts; verify each is directed to the appropriate starting page. |
+| Log out of the system | `components/AuthButton.tsx`; Better Auth sign-out API | `session` | Sign out, verify return to `/`, then try opening a protected page directly and confirm access is denied. |
+| Add a new customer | `/customer-add`; `addCustomerAction` in `app/actions/customers.ts` | `user`, `account`, `rewards_account` | As Admin, create a customer with starting points; verify the customer can sign in and their rewards account shows the starting balance. |
+| View customer profile and points | `/customer-profile` | `user`, `rewards_account` | Sign in as a Customer and verify the page shows that customer’s profile and current points, with no customer ID in the URL. |
+| Redeem a Gift Card | `/card-details/[id]`; `purchaseGiftCardAction` in `app/actions/gift-cards.ts`; receipt at `/redemption-confirmation/[redemptionId]` | `rewards_account`, `gift_card`, `redemption` | Redeem with sufficient points and verify the receipt and reduced balance. Try with insufficient points and verify no redemption is recorded and the balance is unchanged. |
 
 The use case table lists the Next.js routes and Server Actions that implement the workflows in place of the assignment's PHP pages. The validation harness is in `tests/validation-tests.ts` and reports PASS or FAIL for each input case.

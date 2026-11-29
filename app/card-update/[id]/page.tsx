@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
 import { updateGiftCardAction } from "@/app/actions/gift-cards";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -13,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { requireAdmin } from "@/lib/authorization";
 import { getGiftCardById } from "@/lib/gift-cards";
 
 type CardUpdateProps = {
@@ -20,6 +20,8 @@ type CardUpdateProps = {
 };
 
 export default async function CardUpdate({ params }: CardUpdateProps) {
+  await requireAdmin();
+
   const { id } = await params;
   const cardId = Number(id);
 

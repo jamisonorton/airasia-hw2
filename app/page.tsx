@@ -9,8 +9,9 @@ export default async function Home() {
     headers: await headers(),
   });
 
-  // Already logged in? Go directly to gift cards.
+  // Checking for login. If customer send to card-list; if admin send to admin
   if (session) {
+    if (session.user.role === "admin") redirect("/admin");
     redirect("/card-list");
   }
 

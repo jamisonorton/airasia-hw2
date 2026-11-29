@@ -28,7 +28,7 @@ async function seedAuth() {
       email: "pjones@example.com",
       username: "pjones",
       password: "TestPassword123!",
-      role: "customer",
+      role: "user",
       accountType: "Standard",
       points: 12000,
     },

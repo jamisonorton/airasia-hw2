@@ -1,5 +1,4 @@
 import Link from "next/link";
-
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
@@ -11,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { requireAdmin } from "@/lib/authorization";
 import { addGiftCardAction } from "../actions/gift-cards";
 
 type CardAddProps = {
@@ -18,6 +18,8 @@ type CardAddProps = {
 };
 
 export default async function CardAdd({ searchParams }: CardAddProps) {
+  await requireAdmin();
+
   const { error } = await searchParams;
 
   return (

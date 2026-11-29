@@ -9,20 +9,26 @@ export async function proxy(request: NextRequest) {
     headers: request.headers,
   });
 
-  const isAuthenticated = Boolean(session);
+  const adminOnlyPaths = [
+    "/admin",
+    "/card-add",
+    "/card-update",
+    "/customer-add",
+  ];
+  const isAdminPath = adminOnlyPaths.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
 
-  // Redirect logged-in users away from the login page.
   if (pathname === "/") {
-    if (isAuthenticated) {
-      return NextResponse.redirect(new URL("/card-list", request.url));
-    }
-
     return NextResponse.next();
   }
 
-  // Redirect unauthenticated users to login.
-  if (!isAuthenticated) {
+  if (!session) {
     return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  if (isAdminPath && session.user.role !== "admin") {
+    return NextResponse.redirect(new URL("/card-list", request.url));
   }
 
   return NextResponse.next();

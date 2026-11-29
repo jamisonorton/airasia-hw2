@@ -13,12 +13,12 @@ export default async function CardList() {
     headers: await headers(),
   });
 
-  const giftCards = await getGiftCards();
-
   // Redirect unauthenticated users to login
   if (!session) {
     redirect("/");
   }
+
+  const giftCards = await getGiftCards();
 
   return (
     <main className="flex flex-1 flex-col gap-8 bg-zinc-50 p-4 font-sans dark:bg-black">
@@ -30,15 +30,17 @@ export default async function CardList() {
           </p>
         </div>
 
-        <Link
-          href="/card-add"
-          className={buttonVariants({
-            variant: "default",
-            className: "w-48",
-          })}
-        >
-          Add Gift Card
-        </Link>
+        {session.user.role === "admin" && (
+          <Link
+            href="/card-add"
+            className={buttonVariants({
+              variant: "default",
+              className: "w-48",
+            })}
+          >
+            Add Gift Card
+          </Link>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
